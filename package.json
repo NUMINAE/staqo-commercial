@@ -1,0 +1,50 @@
+{
+  "name": "build-the-impossible",
+  "version": "1.0.0",
+  "description": "BUILD THE IMPOSSIBLE \u2014 a 13.5 s procedural 3D brick commercial for the fictional brand STAQO, made in code with Remotion + React Three Fiber.",
+  "repository": {},
+  "license": "UNLICENSED",
+  "engines": {
+    "node": "^20.19.0 || ^22.13.0 || >=24"
+  },
+  "private": true,
+  "dependencies": {
+    "@fontsource/manrope": "^5.3.0",
+    "@fontsource/unbounded": "^5.3.0",
+    "@react-three/fiber": "^9.8.2",
+    "@remotion/cli": "4.0.546",
+    "@remotion/media": "^4.0.546",
+    "@remotion/three": "^4.0.546",
+    "gsap": "^3.15.1",
+    "n8ao": "^2.1.0",
+    "postprocessing": "^6.39.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.546",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@remotion/eslint-config-flat": "4.0.546",
+    "@types/react": "19.3.0",
+    "@types/three": "^0.187.0",
+    "@types/web": "0.0.166",
+    "eslint": "10.15.0",
+    "prettier": "3.8.1",
+    "tsx": "^4.23.15",
+    "typescript": "5.9.3"
+  },
+  "scripts": {
+    "dev": "remotion studio",
+    "build": "remotion bundle",
+    "upgrade": "remotion upgrade",
+    "lint": "eslint src && tsc",
+    "sound": "tsx scripts/export-events.ts && python3 sound/synth.py",
+    "render": "remotion render BuildTheImpossible renders/build-the-impossible.mp4 --crf=14",
+    "render:chunks": "bash scripts/render.sh final",
+    "render:preview": "remotion render Preview renders/preview-540p.mp4",
+    "render:vertical": "remotion render BuildTheImpossibleVertical renders/build-the-impossible-9x16.mp4 --crf=14"
+  },
+  "allowScripts": {
+    "esbuild": false
+  }
+}
