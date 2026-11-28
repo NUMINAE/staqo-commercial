@@ -2,9 +2,9 @@
 
 A 13.5-second 3D commercial made entirely in code, in 16:9 and 9:16. A single red brick seats on a turntable and separates into its eight pieces in bullet time. Streams of about 3,600 procedurally modelled bricks pour back in along the paths those pieces opened, and snap together into a miniature city with an elevated train. The sun sets behind the skyline, windows switch on in a wave, and the sky turns STAQO yellow as the brand card locks in: **"EVERYTHING STARTS WITH ONE BRICK."**
 
-[![BUILD THE IMPOSSIBLE — watch the film](docs/frames/sunset-reveal.jpg)](renders/build-the-impossible.mp4)
+[![BUILD THE IMPOSSIBLE — watch the film](docs/frames/sunset-reveal.jpg)](https://numinae.github.io/build-the-impossible/)
 
-▶ **Watch:** [16:9 film](renders/build-the-impossible.mp4) · [9:16 vertical cut](renders/build-the-impossible-9x16.mp4)
+▶ **[Watch the film](https://numinae.github.io/build-the-impossible/)** (16:9 and 9:16) · Masters: [1080p60](renders/build-the-impossible.mp4) · [vertical](renders/build-the-impossible-9x16.mp4)
 
 | | | |
 |---|---|---|
@@ -16,7 +16,7 @@ A 13.5-second 3D commercial made entirely in code, in 16:9 and 9:16. A single re
 |---|---|
 | Output | 1920×1080 and 1080×1920 · 60 fps · H.264 + AAC · 13.5 s |
 | Stack | Remotion 4 · React 19 · React Three Fiber / Three.js · GSAP · postprocessing + N8AO · Python/NumPy for audio |
-| Renders | `renders/` — final 16:9 and 9:16, plus previews |
+| Renders | `renders/` — 1080p60 masters in 16:9 and 9:16; `renders/web/` — web copies for the watch page |
 
 ## Storyboard
 

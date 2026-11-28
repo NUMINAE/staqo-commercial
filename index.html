@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STAQO · Build the Impossible: a toy-brick commercial made in code</title>
+<meta name="description" content="A 13.5-second 3D commercial for STAQO, a fictional toy-brick brand. Every brick, light, camera move and sound is generated in code. Concept film by Numinae Studio.">
+<meta property="og:title" content="STAQO · Build the Impossible">
+<meta property="og:description" content="One red brick becomes a city. A 3D commercial made entirely in code by Numinae Studio.">
+<meta property="og:image" content="https://numinae.github.io/build-the-impossible/renders/web/poster-16x9.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700&family=Unbounded:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --navy:#14213D; --yellow:#FFD45A; --cream:#FFF4D6; --red:#C91A09; --blue:#0055BF; --sun:#F2CD37; }
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: Manrope, system-ui, sans-serif; color: var(--navy); background: linear-gradient(180deg, var(--yellow) 0%, #FFE7A6 55%, var(--cream) 100%); min-height: 100vh; }
+  main { max-width: 1120px; margin: 0 auto; padding: 48px 24px 64px; }
+  header { text-align: center; }
+  .kicker { font-weight: 700; font-size: 13px; letter-spacing: .5em; opacity: .65; }
+  .brand { display: inline-flex; align-items: center; gap: 18px; margin: 18px 0 10px; }
+  .brand span { font-family: Unbounded, sans-serif; font-weight: 800; font-size: clamp(56px, 9vw, 92px); letter-spacing: -.04em; line-height: 1; }
+  .tag { font-family: Unbounded, sans-serif; font-weight: 700; font-size: clamp(15px, 2.2vw, 22px); letter-spacing: .12em; }
+  .player { margin: 36px auto 0; background: var(--navy); border-radius: 28px; padding: 14px; box-shadow: 0 30px 60px rgba(120,70,0,.25); transition: max-width .4s ease; }
+  .player.wide { max-width: 1120px; }
+  .player.tall { max-width: 430px; }
+  video { display: block; width: 100%; border-radius: 18px; background: #000; }
+  .switch { display: flex; justify-content: center; gap: 8px; margin-top: 18px; }
+  .switch button { font: 700 14px Manrope, sans-serif; color: var(--navy); background: rgba(255,255,255,.55); border: 0; border-radius: 999px; padding: 10px 20px; cursor: pointer; }
+  .switch button[aria-pressed="true"] { background: var(--navy); color: #fff; }
+  .about { max-width: 760px; margin: 44px auto 0; font-size: 18px; line-height: 1.65; text-align: center; }
+  .stills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 40px; }
+  .stills img { width: 100%; border-radius: 16px; display: block; aspect-ratio: 16/9; object-fit: cover; }
+  .stills figcaption { font-size: 13px; font-weight: 700; margin-top: 8px; opacity: .7; }
+  .tech { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 40px; }
+  .tech span { font-size: 13px; font-weight: 700; padding: 7px 14px; border-radius: 999px; background: rgba(20,33,61,.08); }
+  .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px; }
+  .links a { color: #fff; background: var(--navy); text-decoration: none; font-weight: 700; padding: 13px 24px; border-radius: 999px; }
+  .links a.ghost { color: var(--navy); background: rgba(255,255,255,.6); }
+  footer { text-align: center; margin-top: 48px; font-size: 14px; opacity: .7; line-height: 1.7; }
+  footer a { color: inherit; font-weight: 700; }
+  @media (max-width: 720px) { .stills { grid-template-columns: 1fr; } main { padding-top: 32px; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="kicker">BUILD THE IMPOSSIBLE</div>
+    <div class="brand" aria-label="staqo">
+      <svg width="74" height="72" viewBox="0 0 124 120" aria-hidden="true"><rect x="4" y="80" width="80" height="34" rx="14" fill="#0055BF"/><rect x="22" y="44" width="80" height="34" rx="14" fill="#F2CD37"/><rect x="40" y="8" width="80" height="34" rx="14" fill="#C91A09"/></svg>
+      <span>staqo</span>
+    </div>
+    <div class="tag">EVERYTHING STARTS WITH ONE BRICK.</div>
+  </header>
+
+  <div class="player wide" id="player">
+    <video id="film" controls playsinline preload="metadata" poster="renders/web/poster-16x9.jpg" src="renders/web/staqo-16x9.mp4"></video>
+  </div>
+  <div class="switch" role="group" aria-label="Format">
+    <button type="button" data-f="16x9" aria-pressed="true">16:9</button>
+    <button type="button" data-f="9x16" aria-pressed="false">9:16 vertical</button>
+  </div>
+
+  <p class="about">A 13.5-second spec commercial for <b>STAQO</b>, a made-up toy-brick brand. One red brick splits apart in slow motion and 3,500 bricks stream back in to build a miniature city. The street grid snaps together from above, the camera dives down the street, a train loops the turntable and the sun sets behind the skyline before the logo lands on a yellow sky. Every brick, light, camera move and sound is made in code, down to the logo embossed on each stud.</p>
+
+  <div class="stills">
+    <figure><img src="docs/frames/top-down-grid.jpg" alt="Bricks streaming in as the street grid assembles, seen from above" loading="lazy"><figcaption>The grid snaps together</figcaption></figure>
+    <figure><img src="docs/frames/stud-logo-closeup.jpg" alt="Close-up of a red brick with STAQO embossed on every stud" loading="lazy"><figcaption>A logo on every stud</figcaption></figure>
+    <figure><img src="docs/frames/sunset-reveal.jpg" alt="The finished brick city at sunset on its turntable, with the train on its loop" loading="lazy"><figcaption>Sunset over the finished city</figcaption></figure>
+  </div>
+
+  <div class="tech"><span>Remotion</span><span>React Three Fiber</span><span>Three.js</span><span>GSAP</span><span>Custom GLSL</span><span>Procedural geometry</span><span>Synthesized audio</span></div>
+
+  <div class="links">
+    <a href="https://github.com/NUMINAE/build-the-impossible">How it's built · Code</a>
+    <a class="ghost" href="https://github.com/NUMINAE/build-the-impossible/raw/main/renders/build-the-impossible.mp4">Download 1080p60</a>
+    <a class="ghost" href="https://github.com/NUMINAE/build-the-impossible/raw/main/renders/build-the-impossible-9x16.mp4">Download vertical</a>
+  </div>
+
+  <footer>
+    Concept film by <a href="https://github.com/NUMINAE">Numinae Studio</a>. STAQO is a fictional brand.<br>
+    Want something like this? <a href="https://t.me/numinaestudio">@numinaestudio</a> on Telegram.
+  </footer>
+</main>
+<script>
+  const film = document.getElementById('film');
+  const player = document.getElementById('player');
+  document.querySelectorAll('.switch button').forEach((b) => {
+    b.addEventListener('click', () => {
+      const f = b.dataset.f;
+      document.querySelectorAll('.switch button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      player.className = 'player ' + (f === '9x16' ? 'tall' : 'wide');
+      film.poster = 'renders/web/poster-' + f + '.jpg';
+      film.src = 'renders/web/staqo-' + f + '.mp4';
+      film.play().catch(() => {});
+    });
+  });
+</script>
+</body>
+</html>
