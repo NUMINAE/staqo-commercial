@@ -5,7 +5,8 @@ import type { LightState } from "../anim/lighting";
 import { LOOKS } from "./looks";
 
 /** Studio for the film: gradient sky, floor, sun, fill, sky light and the opening spotlight. */
-export const FilmStage: React.FC<{ L: LightState; plinthDrop: number }> = ({ L, plinthDrop }) => {
+/** shadowSize: the web city uses a smaller shadow map on phones; the film keeps 4096. */
+export const FilmStage: React.FC<{ L: LightState; plinthDrop: number; shadowSize?: number }> = ({ L, plinthDrop, shadowSize = 4096 }) => {
   const { gl, scene } = useThree();
   const env = useMemo(() => {
     const look = LOOKS.brand;
@@ -60,7 +61,7 @@ export const FilmStage: React.FC<{ L: LightState; plinthDrop: number }> = ({ L, 
   const lights = useMemo(() => {
     const key = new THREE.DirectionalLight("#fff", 3);
     key.castShadow = true;
-    key.shadow.mapSize.set(4096, 4096);
+    key.shadow.mapSize.set(shadowSize, shadowSize);
     const cam = key.shadow.camera as THREE.OrthographicCamera;
     cam.left = -44;
     cam.right = 44;
@@ -81,7 +82,7 @@ export const FilmStage: React.FC<{ L: LightState; plinthDrop: number }> = ({ L, 
     spot.shadow.bias = -0.0004;
     const fog = new THREE.Fog("#fff", 100, 260);
     return { key, fill, hemi, spot, fog };
-  }, []);
+  }, [shadowSize]);
 
   useLayoutEffect(() => {
     sky.mat.uniforms.top.value.copy(L.bgTop);

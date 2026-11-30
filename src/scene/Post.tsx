@@ -34,8 +34,10 @@ export type PostSettings = {
  * depth of field (the miniature look), bloom for practical lights, ACES
  * tone mapping, a touch of chromatic aberration, vignette and fine grain.
  * The composer renders when Remotion advances R3F, once per frame.
+ * lite (web city on phones): skips ambient occlusion, depth of field,
+ * chromatic aberration and grain; the colour pipeline stays the same.
  */
-export const Post: React.FC<{ s: PostSettings }> = ({ s }) => {
+export const Post: React.FC<{ s: PostSettings; lite?: boolean }> = ({ s, lite = false }) => {
   const { gl, scene, camera, size } = useThree();
   const fx = useMemo(() => {
     gl.toneMapping = THREE.NoToneMapping;
@@ -50,7 +52,7 @@ export const Post: React.FC<{ s: PostSettings }> = ({ s }) => {
     ao.configuration.denoiseRadius = 8;
     ao.configuration.halfRes = false;
     ao.configuration.gammaCorrection = false;
-    composer.addPass(ao);
+    if (!lite) composer.addPass(ao);
     const dof = new DepthOfFieldEffect(camera, { worldFocusDistance: s.focus, worldFocusRange: s.range, bokehScale: s.bokeh });
     const bloom = new BloomEffect({ intensity: s.bloom, luminanceThreshold: 0.9, luminanceSmoothing: 0.25, mipmapBlur: true, radius: 0.75 });
     const tone = new ToneMappingEffect({ mode: ToneMappingMode.ACES_FILMIC });
@@ -58,13 +60,13 @@ export const Post: React.FC<{ s: PostSettings }> = ({ s }) => {
     const vig = new VignetteEffect({ offset: 0.28, darkness: s.vignette });
     const noise = new NoiseEffect({ blendFunction: BlendFunction.OVERLAY, premultiply: false });
     noise.blendMode.opacity.value = s.grain;
-    composer.addPass(new EffectPass(camera, dof));
+    if (!lite) composer.addPass(new EffectPass(camera, dof));
     composer.addPass(new EffectPass(camera, bloom, tone));
-    composer.addPass(new EffectPass(camera, ca, vig, noise));
+    composer.addPass(lite ? new EffectPass(camera, vig) : new EffectPass(camera, ca, vig, noise));
     composer.addPass(new EffectPass(camera, new SMAAEffect()));
     return { composer, dof, bloom, vig, noise, ao };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [gl, scene, camera]);
+  }, [gl, scene, camera, lite]);
 
   useLayoutEffect(() => {
     fx.composer.setSize(size.width, size.height);

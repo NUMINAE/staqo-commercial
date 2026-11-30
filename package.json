@@ -26,6 +26,7 @@
   "devDependencies": {
     "@remotion/eslint-config-flat": "4.0.546",
     "@types/react": "19.3.0",
+    "@types/react-dom": "^19.3.0",
     "@types/three": "^0.187.0",
     "@types/web": "0.0.166",
     "eslint": "10.15.0",
@@ -42,7 +43,8 @@
     "render": "remotion render BuildTheImpossible renders/build-the-impossible.mp4 --crf=14",
     "render:chunks": "bash scripts/render.sh final",
     "render:preview": "remotion render Preview renders/preview-540p.mp4",
-    "render:vertical": "remotion render BuildTheImpossibleVertical renders/build-the-impossible-9x16.mp4 --crf=14"
+    "render:vertical": "remotion render BuildTheImpossibleVertical renders/build-the-impossible-9x16.mp4 --crf=14",
+    "build:city": "esbuild src/web/index.ts --bundle --minify --format=iife --target=es2020 --define:process.env.NODE_ENV=\\\"production\\\" --outfile=city/staqo-city.js"
   },
   "allowScripts": {
     "esbuild": false
