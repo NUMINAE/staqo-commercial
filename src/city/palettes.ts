@@ -1,4 +1,4 @@
-import { COLORS } from "../lego/constants";
+import { COLORS } from "../bricks/constants";
 
 export type Palette = {
   name: string;

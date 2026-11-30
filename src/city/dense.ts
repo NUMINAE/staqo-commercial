@@ -1,4 +1,4 @@
-import { COLORS } from "../lego/constants";
+import { COLORS } from "../bricks/constants";
 import { Builder, car, house, plateFill, rng, tree, wallLayer, type WallCell } from "./builder";
 import type { Palette } from "./palettes";
 import type { Mat, Part } from "./types";
@@ -483,7 +483,7 @@ export const generateDenseCity = ({ palette: pal, litRatio, seed = 7 }: DenseOpt
     b.add(`board:${bw}:3`, COLORS.white, cx, top + 6, bz + 0.25, { m: "board", tag: "billboard" });
   }
 
-  // elevated train loop around the city, on the turntable
+  // raised train loop around the city, on the turntable
   b.setGroup("track");
   const R = 30.5;
   const SEG = 48;

@@ -1,4 +1,4 @@
-import { COLORS, PLATE_H } from "../lego/constants";
+import { COLORS, PLATE_H } from "../bricks/constants";
 import type { CityStyle, Mat, Part } from "./types";
 
 /*

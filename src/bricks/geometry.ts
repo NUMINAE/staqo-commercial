@@ -162,7 +162,7 @@ const bottomRim = (W: number, D: number, w: number, d: number) => {
 };
 
 /**
- * Brick / plate / tile. One seamless rounded shell (no crease between top and
+ * Brick / plate / tile. One single rounded shell (no crease between top and
  * walls), an open underside with a 1.2 mm wall rim, the cavity, and the tubes
  * or rods that grip the studs below. h is in plates.
  */

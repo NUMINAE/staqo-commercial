@@ -1,7 +1,7 @@
 import { useLayoutEffect, useMemo } from "react";
 import * as THREE from "three";
 import type { Mat, Part } from "../city/types";
-import { getGeometry } from "../lego/geometry";
+import { getGeometry } from "../bricks/geometry";
 
 export type PartPose = { x: number; y: number; z: number; q: THREE.Quaternion; s: number; sx?: number; sy?: number; sz?: number };
 export type PoseFn = (p: Part, index: number) => PartPose | null; // null = hidden

@@ -1,4 +1,4 @@
-import { COLORS } from "../lego/constants";
+import { COLORS } from "../bricks/constants";
 import { Builder, car, house, lamp, skyscraper, tower, tree } from "./builder";
 import type { CityStyle, Mat, Part } from "./types";
 

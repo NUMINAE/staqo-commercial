@@ -2,7 +2,7 @@ import { useLayoutEffect, useMemo } from "react";
 import * as THREE from "three";
 import { heroBrickY, heroBrickYaw } from "../anim/hero";
 import { smooth, T } from "../anim/timing";
-import { getGeometry } from "../lego/geometry";
+import { getGeometry } from "../bricks/geometry";
 import { applyStudLogo } from "./filmMaterials";
 
 /*

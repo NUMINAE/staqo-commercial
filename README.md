@@ -1,6 +1,6 @@
 # BUILD THE IMPOSSIBLE — STAQO
 
-A 13.5-second 3D commercial made entirely in code, in 16:9 and 9:16. A single red brick seats on a turntable and separates into its eight pieces in bullet time. Streams of about 3,600 procedurally modelled bricks pour back in along the paths those pieces opened, and snap together into a miniature city with an elevated train. The sun sets behind the skyline, windows switch on in a wave, and the sky turns STAQO yellow as the brand card locks in: **"EVERYTHING STARTS WITH ONE BRICK."**
+A 13.5-second 3D commercial made entirely in code, in 16:9 and 9:16. A single red brick seats on a turntable and separates into its eight pieces in bullet time. Streams of about 3,600 procedurally modelled bricks pour back in along the paths those pieces opened, and snap together into a miniature city with an raised train. The sun sets behind the skyline, windows switch on in a wave, and the sky turns STAQO yellow as the brand card locks in: **"EVERYTHING STARTS WITH ONE BRICK."**
 
 [![BUILD THE IMPOSSIBLE — watch the film](docs/frames/sunset-reveal.jpg)](https://numinae.github.io/build-the-impossible/)
 
@@ -24,17 +24,17 @@ A 13.5-second 3D commercial made entirely in code, in 16:9 and 9:16. A single re
 |---|---|---|
 | 0–2 s | **The first brick** | STAQO-yellow studio, a spotlight on one red 2×4 brick with STAQO embossed on every stud. It seats with a click and rises into the light while the musical hook is first whispered. |
 | 2–4 s | **Bullet time** | The brick separates into its eight 1×1 pieces. Time slows to 20 % while the camera keeps moving, then snaps back. Streams of bricks pour in, each from one of the eight directions the pieces flew. The camera rises over the turntable. |
-| 4–8 s | **Building the city** | Top-down: baseplates thud down and the street grid snaps together. The camera dives into the street while walls rise, and the tower grows ahead. Then it climbs out as the elevated train loop and train assemble around the city. |
+| 4–8 s | **Building the city** | Top-down: baseplates thud down and the street grid snaps together. The camera dives into the street while walls rise, and the tower grows ahead. Then it climbs out as the raised train loop and train assemble around the city. |
 | 8–10 s | **Sunset reveal** | The last piece snaps onto the tower and the hook plays in full. The sun sets behind the skyline and windows switch on in a wave from the tower outward. Street lamps light, traffic drives, the train starts its loop and the crane slews with a red brick on its hook. |
 | 10–13.5 s | **Brand ending** | The sky turns STAQO yellow. The whole city rests on its turntable as the three bars snap in (playing the first three notes of the hook), the wordmark lands on the long note, the tagline locks in, and a final click resolves home. |
 
 ## How it works
 
-**Procedural bricks** (`src/lego/geometry.ts`). Each brick is one seamless rounded shell with an open underside, a cavity, and the tubes or rods that grip the studs below. One world unit is one stud pitch (8 mm), and every part uses real interlocking-brick proportions: 9.6 mm bricks, 3.2 mm plates, 4.8 mm studs with a chamfered top edge, 1.2 mm walls, hollow undersides with 6.51 mm tubes (2×N parts) or 3.2 mm rods (1×N), and 0.1 mm clearance. Part families: bricks, plates, tiles, baseplates, round bricks/plates, cones, 45° slopes, bars, wheels. Geometry is built once per shape and shared. Stud tops carry planar UVs (`aStud`); a shader patch turns a STAQO logo texture into a bump, so every stud shows the embossed brand at zero geometry cost.
+**Procedural bricks** (`src/bricks/geometry.ts`). Each brick is one closed rounded shell with an open underside, a cavity, and the tubes or rods that grip the studs below. One world unit is one stud pitch (8 mm), and every part uses real interlocking-brick proportions: 9.6 mm bricks, 3.2 mm plates, 4.8 mm studs with a chamfered top edge, 1.2 mm walls, hollow undersides with 6.51 mm tubes (2×N parts) or 3.2 mm rods (1×N), and 0.1 mm clearance. Part families: bricks, plates, tiles, baseplates, round bricks/plates, cones, 45° slopes, bars, wheels. Geometry is built once per shape and shared. Stud tops carry planar UVs (`aStud`); a shader patch turns a STAQO logo texture into a bump, so every stud shows the embossed brand at zero geometry cost.
 
 **Instancing** (`src/scene/Parts.tsx`). The city is rendered as about 110 `InstancedMesh` batches (one per shape × material), with per-instance colour and a ±2.5% value jitter like real moulding batches. A frame's pose for all ~3,500 parts is computed in a layout effect before Remotion asks R3F to draw.
 
-**The city** (`src/city/`). A 40×40-stud downtown on four baseplates, each block with its own colour character, plus a rooftop STAQO billboard and an elevated train loop on the turntable. Blocks are cut into 4–8-stud lots by binary space partition, and every lot gets a building:
+**The city** (`src/city/`). A 40×40-stud downtown on four baseplates, each block with its own colour character, plus a rooftop STAQO billboard and an raised train loop on the turntable. Blocks are cut into 4–8-stud lots by binary space partition, and every lot gets a building:
 - office towers: glass bands, mullions, floor bands, set-back crowns
 - brick buildings: shopfronts, doors, striped awnings
 - gabled houses with stepped 45° slope roofs
@@ -88,7 +88,7 @@ src/
   anim/                  timing, schedule, poses, GSAP camera, lighting timeline
   brand/                 STAQO end card + brand-name sheet
   city/                  builder primitives, dense city generator, palettes
-  lego/                  brick constants + procedural geometry
+  bricks/                brick constants + procedural geometry
   scene/                 instanced parts, stage, turntable, intro, post chain, looks
   StyleFrame.tsx         look-development stills
 scripts/                 event export, chunked render

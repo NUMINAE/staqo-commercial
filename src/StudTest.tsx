@@ -2,7 +2,7 @@ import { ThreeCanvas } from "@remotion/three";
 import { useMemo } from "react";
 import { useVideoConfig } from "remotion";
 import * as THREE from "three";
-import { getGeometry } from "./lego/geometry";
+import { getGeometry } from "./bricks/geometry";
 import { makeFilmMaterials } from "./scene/filmMaterials";
 
 /** Close-up check of the embossed stud logo. */
