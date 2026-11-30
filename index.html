@@ -4,82 +4,233 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>STAQO · Build the Impossible: a toy-brick commercial made in code</title>
-<meta name="description" content="A 13.5-second 3D commercial for STAQO, a fictional toy-brick brand. Every brick, light, camera move and sound is generated in code. Concept film by Numinae Studio.">
+<meta name="description" content="A 13.5-second 3D commercial for STAQO, a made-up toy-brick brand. Every brick, light, camera move and sound is generated in code. Concept film by Numinae Studio.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://numinae.github.io/build-the-impossible/">
 <meta property="og:title" content="STAQO · Build the Impossible">
 <meta property="og:description" content="One red brick becomes a city. A 3D commercial made entirely in code by Numinae Studio.">
 <meta property="og:image" content="https://numinae.github.io/build-the-impossible/renders/web/poster-16x9.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700&family=Unbounded:wght@700;800&display=swap" rel="stylesheet">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/unbounded-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-  :root { --navy:#14213D; --yellow:#FFD45A; --cream:#FFF4D6; --red:#C91A09; --blue:#0055BF; --sun:#F2CD37; }
+  @font-face { font-family: Unbounded; font-weight: 700; font-display: swap; src: url(fonts/unbounded-latin-700-normal.woff2) format('woff2'); }
+  @font-face { font-family: Unbounded; font-weight: 800; font-display: swap; src: url(fonts/unbounded-latin-800-normal.woff2) format('woff2'); }
+  @font-face { font-family: Manrope; font-weight: 500; font-display: swap; src: url(fonts/manrope-latin-500-normal.woff2) format('woff2'); }
+  @font-face { font-family: Manrope; font-weight: 700; font-display: swap; src: url(fonts/manrope-latin-700-normal.woff2) format('woff2'); }
+  @font-face { font-family: Manrope; font-weight: 800; font-display: swap; src: url(fonts/manrope-latin-800-normal.woff2) format('woff2'); }
+  :root { --navy:#14213D; --yellow:#FFD45A; --cream:#FFF4D6; --red:#C91A09; --blue:#0055BF; --sun:#F2CD37; --shadow:0 12px 30px rgba(120,70,0,.12); }
   * { box-sizing: border-box; margin: 0; }
-  body { font-family: Manrope, system-ui, sans-serif; color: var(--navy); background: linear-gradient(180deg, var(--yellow) 0%, #FFE7A6 55%, var(--cream) 100%); min-height: 100vh; }
-  main { max-width: 1120px; margin: 0 auto; padding: 48px 24px 64px; }
-  header { text-align: center; }
-  .kicker { font-weight: 700; font-size: 13px; letter-spacing: .5em; opacity: .65; }
-  .brand { display: inline-flex; align-items: center; gap: 18px; margin: 18px 0 10px; }
-  .brand span { font-family: Unbounded, sans-serif; font-weight: 800; font-size: clamp(56px, 9vw, 92px); letter-spacing: -.04em; line-height: 1; }
-  .tag { font-family: Unbounded, sans-serif; font-weight: 700; font-size: clamp(15px, 2.2vw, 22px); letter-spacing: .12em; }
-  .player { margin: 36px auto 0; background: var(--navy); border-radius: 28px; padding: 14px; box-shadow: 0 30px 60px rgba(120,70,0,.25); transition: max-width .4s ease; }
-  .player.wide { max-width: 1120px; }
-  .player.tall { max-width: 430px; }
-  video { display: block; width: 100%; border-radius: 18px; background: #000; }
-  .switch { display: flex; justify-content: center; gap: 8px; margin-top: 18px; }
-  .switch button { font: 700 14px Manrope, sans-serif; color: var(--navy); background: rgba(255,255,255,.55); border: 0; border-radius: 999px; padding: 10px 20px; cursor: pointer; }
+  html { scroll-behavior: smooth; }
+  body { font-family: Manrope, system-ui, sans-serif; font-weight: 500; color: var(--navy); background: linear-gradient(180deg, var(--yellow) 0, #FFE7A6 900px, var(--cream) 2200px); min-height: 100vh; -webkit-font-smoothing: antialiased; }
+  img { display: block; width: 100%; height: auto; }
+  a { color: inherit; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+  h1, h2, h3 { font-family: Unbounded, sans-serif; }
+  main { max-width: 1208px; margin: 0 auto; padding: 28px 24px 56px; }
+
+  nav { display: flex; align-items: center; gap: 12px; }
+  .logo { display: inline-flex; align-items: center; gap: 12px; font: 800 26px Unbounded, sans-serif; letter-spacing: -.04em; text-decoration: none; }
+  .note { margin-left: auto; font-size: 13px; font-weight: 700; background: rgba(255,255,255,.6); padding: 10px 18px; border-radius: 999px; }
+  .hub { font-size: 13px; font-weight: 700; background: var(--navy); color: #fff; padding: 10px 18px; border-radius: 999px; text-decoration: none; white-space: nowrap; }
+
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 48px; align-items: center; margin-top: 44px; }
+  .kicker { font-weight: 700; font-size: 13px; letter-spacing: .4em; opacity: .65; }
+  h1 { font-weight: 800; font-size: clamp(40px, 4.3vw, 58px); line-height: 1.02; letter-spacing: -.04em; margin-top: 16px; }
+  .tag { font: 700 clamp(13px, 1.3vw, 16px) Unbounded, sans-serif; letter-spacing: .1em; margin-top: 20px; }
+  .lede { font-size: 18px; line-height: 1.6; margin-top: 18px; max-width: 430px; }
+  .film { min-width: 0; }
+  .player { margin: 0 auto; background: var(--navy); border-radius: 32px; padding: 14px; box-shadow: 0 30px 60px rgba(120,70,0,.25); transition: max-width .4s ease; }
+  .player.tall { max-width: 360px; }
+  video { display: block; width: 100%; border-radius: 20px; background: #000; aspect-ratio: 16/9; }
+  .player.tall video { aspect-ratio: 9/16; }
+  .switch { display: flex; justify-content: center; gap: 8px; margin-top: 16px; }
+  .switch button { font: 700 14px Manrope, sans-serif; color: var(--navy); background: rgba(255,255,255,.6); border: 0; border-radius: 999px; padding: 10px 20px; cursor: pointer; }
   .switch button[aria-pressed="true"] { background: var(--navy); color: #fff; }
-  .about { max-width: 760px; margin: 44px auto 0; font-size: 18px; line-height: 1.65; text-align: center; }
-  .stills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 40px; }
-  .stills img { width: 100%; border-radius: 16px; display: block; aspect-ratio: 16/9; object-fit: cover; }
-  .stills figcaption { font-size: 13px; font-weight: 700; margin-top: 8px; opacity: .7; }
-  .tech { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 40px; }
+
+  .figs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 64px; }
+  .fig { background: var(--navy); color: #fff; border-radius: 24px; padding: 24px 26px; }
+  .fig b { font: 800 clamp(32px, 3.6vw, 46px) Unbounded, sans-serif; color: var(--yellow); display: block; letter-spacing: -.03em; }
+  .fig span { font-size: 14px; opacity: .85; line-height: 1.45; display: block; margin-top: 4px; }
+
+  section { margin-top: 96px; }
+  h2 { font-weight: 800; font-size: clamp(26px, 3vw, 36px); letter-spacing: -.02em; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+  h2 small { font: 700 14px Manrope, sans-serif; letter-spacing: 0; background: var(--navy); color: #fff; border-radius: 999px; padding: 8px 16px; }
+  .sub { font-size: 17px; line-height: 1.55; opacity: .78; margin: 10px 0 32px; max-width: 720px; }
+
+  .steps { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+  .step { grid-column: span 2; background: #fff; border-radius: 24px; padding: 10px 10px 22px; box-shadow: var(--shadow); position: relative; }
+  .step:nth-child(n+4) { grid-column: span 3; }
+  .step a { display: block; border-radius: 16px; overflow: hidden; }
+  .step img { aspect-ratio: 16/9; object-fit: cover; }
+  .n { position: absolute; left: -8px; top: -10px; width: 52px; height: 52px; border-radius: 18px; display: grid; place-items: center; font: 800 22px Unbounded, sans-serif; color: #fff; background: var(--navy); border: 4px solid #fff; box-shadow: var(--shadow); }
+  .step:nth-child(1) .n, .step:nth-child(4) .n { background: var(--red); }
+  .step:nth-child(3) .n { background: var(--blue); }
+  .step:nth-child(5) .n { background: var(--sun); color: var(--navy); }
+  .time { display: inline-block; font-size: 12px; font-weight: 700; background: var(--navy); color: #fff; border-radius: 999px; padding: 5px 11px; margin: 16px 10px 10px; }
+  .step h3 { font-size: 18px; font-weight: 700; margin: 0 10px 8px; }
+  .step p { font-size: 15px; line-height: 1.55; margin: 0 10px; opacity: .8; }
+
+  .built { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+  .b { background: rgba(255,255,255,.75); border-radius: 22px; padding: 22px; }
+  .b i { display: block; width: 44px; height: 18px; border-radius: 8px; margin-bottom: 16px; }
+  .b h3 { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+  .b p { font-size: 14.5px; line-height: 1.55; opacity: .82; }
+  .tech { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
   .tech span { font-size: 13px; font-weight: 700; padding: 7px 14px; border-radius: 999px; background: rgba(20,33,61,.08); }
-  .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px; }
-  .links a { color: #fff; background: var(--navy); text-decoration: none; font-weight: 700; padding: 13px 24px; border-radius: 999px; }
-  .links a.ghost { color: var(--navy); background: rgba(255,255,255,.6); }
-  footer { text-align: center; margin-top: 48px; font-size: 14px; opacity: .7; line-height: 1.7; }
-  footer a { color: inherit; font-weight: 700; }
-  @media (max-width: 720px) { .stills { grid-template-columns: 1fr; } main { padding-top: 32px; } }
+
+  .looks { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .look { background: #fff; border-radius: 24px; padding: 10px 10px 18px; box-shadow: var(--shadow); }
+  .look a { display: block; border-radius: 16px; overflow: hidden; }
+  .look img { aspect-ratio: 16/9; object-fit: cover; }
+  .look div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 16px 10px 6px; }
+  .look h3 { font-size: 16px; font-weight: 700; }
+  .look em { font-style: normal; font-size: 12px; font-weight: 700; border-radius: 999px; padding: 5px 11px; background: var(--yellow); }
+  .look em.alt { background: rgba(20,33,61,.08); }
+  .look p { font-size: 14.5px; line-height: 1.55; margin: 0 10px; opacity: .8; }
+
+  .formats { display: grid; grid-template-columns: 1.6fr 1fr; gap: 16px; align-items: stretch; }
+  .fmt { background: #fff; border-radius: 24px; padding: 10px 10px 20px; box-shadow: var(--shadow); display: flex; flex-direction: column; }
+  .fmt .pic { border-radius: 16px; overflow: hidden; flex: 1; min-height: 0; background: var(--navy); display: grid; place-items: center; }
+  .fmt .pic img { max-height: 440px; width: auto; max-width: 100%; }
+  .fmt:first-child .pic { background: none; } .fmt:first-child .pic img { width: 100%; max-height: none; height: 100%; object-fit: cover; }
+  .fmt h3 { font-size: 16px; font-weight: 700; margin: 16px 10px 4px; }
+  .fmt p { font-size: 14px; margin: 0 10px 14px; opacity: .78; }
+  .btn { display: inline-block; align-self: flex-start; margin: 0 10px; color: #fff; background: var(--navy); text-decoration: none; font-weight: 700; font-size: 14px; padding: 12px 20px; border-radius: 999px; }
+  .btn.ghost { color: var(--navy); background: rgba(20,33,61,.08); }
+  .code { margin-top: 20px; }
+
+  .cta { margin-top: 96px; background: var(--navy); color: #fff; border-radius: 32px; padding: 44px; display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: center; }
+  .cta h2 { font-size: clamp(22px, 2.6vw, 30px); line-height: 1.2; }
+  .cta p { font-size: 16px; opacity: .8; margin-top: 10px; max-width: 480px; line-height: 1.55; }
+  .cta a.go { background: var(--yellow); color: var(--navy); font-weight: 800; padding: 16px 28px; border-radius: 999px; text-decoration: none; white-space: nowrap; }
+  .cta a.more { display: inline-block; margin-top: 14px; font-weight: 700; font-size: 14px; text-align: center; }
+  .cta .act { display: flex; flex-direction: column; align-items: center; }
+  footer { text-align: center; margin-top: 36px; font-size: 14px; opacity: .75; line-height: 1.7; }
+  footer a { font-weight: 700; }
+
+  @media (max-width: 980px) {
+    .hero { grid-template-columns: 1fr; gap: 32px; }
+    .lede { max-width: 620px; }
+    .built { grid-template-columns: repeat(2, 1fr); }
+    .figs { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 720px) {
+    main { padding: 20px 16px 40px; }
+    .note { display: none; }
+    .hub { margin-left: auto; }
+    .hero { margin-top: 32px; }
+    section, .cta { margin-top: 72px; }
+    .steps, .looks, .formats { grid-template-columns: 1fr; }
+    .step, .step:nth-child(n+4) { grid-column: auto; }
+    .player { border-radius: 26px; padding: 10px; }
+    video { border-radius: 16px; }
+    .cta { padding: 32px 24px; border-radius: 28px; }
+    .cta .act { width: 100%; }
+    .cta a.go { width: 100%; text-align: center; white-space: normal; }
+  }
+  @media (max-width: 460px) {
+    .built { grid-template-columns: 1fr; }
+    .fig { padding: 20px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .player { transition: none; } }
 </style>
 </head>
 <body>
 <main>
-  <header>
-    <div class="kicker">BUILD THE IMPOSSIBLE</div>
-    <div class="brand" aria-label="staqo">
-      <svg width="74" height="72" viewBox="0 0 124 120" aria-hidden="true"><rect x="4" y="80" width="80" height="34" rx="14" fill="#0055BF"/><rect x="22" y="44" width="80" height="34" rx="14" fill="#F2CD37"/><rect x="40" y="8" width="80" height="34" rx="14" fill="#C91A09"/></svg>
-      <span>staqo</span>
+  <nav>
+    <a class="logo" href="./" aria-label="STAQO, Build the Impossible">
+      <svg width="34" height="33" viewBox="0 0 124 120" aria-hidden="true"><rect x="4" y="80" width="80" height="34" rx="14" fill="#0055BF"/><rect x="22" y="44" width="80" height="34" rx="14" fill="#F2CD37"/><rect x="40" y="8" width="80" height="34" rx="14" fill="#C91A09"/></svg>
+      staqo
+    </a>
+    <span class="note">Concept film by Numinae Studio · STAQO is a made-up brand</span>
+    <a class="hub" href="https://numinae.github.io/">More work</a>
+  </nav>
+
+  <div class="hero">
+    <header>
+      <div class="kicker">STAQO · 13.5 SECONDS</div>
+      <h1>Build the impossible.</h1>
+      <div class="tag">EVERYTHING STARTS WITH ONE BRICK.</div>
+      <p class="lede">A spec commercial for STAQO, a made-up toy-brick brand. One red brick splits apart in slow motion and 3,500 bricks stream back in to build a miniature city. Every brick, light, camera move and sound is made in code.</p>
+    </header>
+    <div class="film">
+      <div class="player" id="player">
+        <video id="film" controls playsinline preload="metadata" poster="renders/web/poster-16x9.jpg" src="renders/web/staqo-16x9.mp4"></video>
+      </div>
+      <div class="switch" role="group" aria-label="Format">
+        <button type="button" data-f="16x9" aria-pressed="true">16:9</button>
+        <button type="button" data-f="9x16" aria-pressed="false">9:16 vertical</button>
+      </div>
     </div>
-    <div class="tag">EVERYTHING STARTS WITH ONE BRICK.</div>
-  </header>
-
-  <div class="player wide" id="player">
-    <video id="film" controls playsinline preload="metadata" poster="renders/web/poster-16x9.jpg" src="renders/web/staqo-16x9.mp4"></video>
-  </div>
-  <div class="switch" role="group" aria-label="Format">
-    <button type="button" data-f="16x9" aria-pressed="true">16:9</button>
-    <button type="button" data-f="9x16" aria-pressed="false">9:16 vertical</button>
   </div>
 
-  <p class="about">A 13.5-second spec commercial for <b>STAQO</b>, a made-up toy-brick brand. One red brick splits apart in slow motion and 3,500 bricks stream back in to build a miniature city. The street grid snaps together from above, the camera dives down the street, a train loops the turntable and the sun sets behind the skyline before the logo lands on a yellow sky. Every brick, light, camera move and sound is made in code, down to the logo embossed on each stud.</p>
-
-  <div class="stills">
-    <figure><img src="docs/frames/top-down-grid.jpg" alt="Bricks streaming in as the street grid assembles, seen from above" loading="lazy"><figcaption>The grid snaps together</figcaption></figure>
-    <figure><img src="docs/frames/stud-logo-closeup.jpg" alt="Close-up of a red brick with STAQO embossed on every stud" loading="lazy"><figcaption>A logo on every stud</figcaption></figure>
-    <figure><img src="docs/frames/sunset-reveal.jpg" alt="The finished brick city at sunset on its turntable, with the train on its loop" loading="lazy"><figcaption>Sunset over the finished city</figcaption></figure>
+  <div class="figs" aria-label="The film in numbers">
+    <div class="fig"><b>3,500</b><span>bricks, each one modelled in code</span></div>
+    <div class="fig"><b>110</b><span>batches draw the whole city at once</span></div>
+    <div class="fig"><b>810</b><span>frames, rendered at 60 per second</span></div>
+    <div class="fig"><b>5</b><span>notes in the hook that runs through the film</span></div>
   </div>
 
-  <div class="tech"><span>Remotion</span><span>React Three Fiber</span><span>Three.js</span><span>GSAP</span><span>Custom GLSL</span><span>Procedural geometry</span><span>Synthesized audio</span></div>
+  <section id="storyboard">
+    <h2>The film in five steps <small>13.5 s</small></h2>
+    <p class="sub">Each step is a still from the final render. Open any of them at full size.</p>
+    <div class="steps">
+      <article class="step"><div class="n">1</div><a href="docs/frames/first-brick.png"><img src="docs/web/beat-1-first-brick.jpg" width="1280" height="720" alt="One red toy brick floating over a white turntable in a yellow studio"></a><span class="time">0–2 s</span><h3>The first brick</h3><p>One red brick lands on the turntable with a click. The STAQO logo is pressed into every stud.</p></article>
+      <article class="step"><div class="n">2</div><a href="docs/frames/bullet-time.png"><img src="docs/web/beat-2-bullet-time.jpg" width="1280" height="720" alt="The red brick split into small pieces flying apart in slow motion" loading="lazy"></a><span class="time">2–4 s</span><h3>Bullet time</h3><p>The brick splits into eight pieces. Time slows to a fifth of its speed while the camera keeps moving.</p></article>
+      <article class="step"><div class="n">3</div><a href="docs/frames/top-down-grid.jpg"><img src="docs/web/beat-3-building-the-city.jpg" width="1280" height="720" alt="Bricks streaming in as the street grid assembles, seen from above" loading="lazy"></a><span class="time">4–8 s</span><h3>Building the city</h3><p>Bricks stream in along the paths the pieces opened. Streets snap together, walls rise, the tower grows.</p></article>
+      <article class="step"><div class="n">4</div><a href="docs/frames/sunset-reveal.jpg"><img src="docs/web/beat-4-sunset-reveal.jpg" width="1280" height="720" alt="The finished brick city at sunset on its turntable, with the train on its loop" loading="lazy"></a><span class="time">8–10 s</span><h3>Sunset reveal</h3><p>The last piece lands on the tower. The sun sets behind the skyline and the windows switch on in a wave.</p></article>
+      <article class="step"><div class="n">5</div><a href="docs/frames/end-frame-16x9.jpg"><img src="docs/web/beat-5-brand-ending.jpg" width="1280" height="720" alt="End card: the STAQO logo and tagline above the city on a yellow sky" loading="lazy"></a><span class="time">10–13.5 s</span><h3>Brand ending</h3><p>The sky turns STAQO yellow. The three bars of the logo snap in on the first three notes of the hook.</p></article>
+    </div>
+  </section>
 
-  <div class="links">
-    <a href="https://github.com/NUMINAE/build-the-impossible">How it's built · Code</a>
-    <a class="ghost" href="https://github.com/NUMINAE/build-the-impossible/raw/main/renders/build-the-impossible.mp4">Download 1080p60</a>
-    <a class="ghost" href="https://github.com/NUMINAE/build-the-impossible/raw/main/renders/build-the-impossible-9x16.mp4">Download vertical</a>
+  <section id="built">
+    <h2>How it's built <small>no stock models, footage or music</small></h2>
+    <p class="sub">The film is a program. Give it a frame number and it draws that frame, so every render comes out the same.</p>
+    <div class="built">
+      <div class="b"><i style="background:var(--red)"></i><h3>Bricks</h3><p>Every brick is built from measurements, not downloaded: hollow underside, tubes, chamfered studs. The logo on each stud is a shader trick, so it costs no extra geometry.</p></div>
+      <div class="b"><i style="background:var(--sun)"></i><h3>City</h3><p>A 40 by 40 stud downtown on four baseplates. Blocks are cut into lots and each lot gets its own building, with walls laid like real brickwork.</p></div>
+      <div class="b"><i style="background:var(--blue)"></i><h3>Choreography</h3><p>Each brick has a landing time and a flight path. One clock drives the picture and the sound, and a second one slows the bricks for bullet time.</p></div>
+      <div class="b"><i style="background:var(--red)"></i><h3>Look</h3><p>Studio softboxes for the plastic reflections, a sun that sets, soft shadows in the gaps and a shallow focus that makes the city read as a miniature.</p></div>
+      <div class="b"><i style="background:var(--sun)"></i><h3>Sound</h3><p>Every click, whoosh and bell is synthesized. Each snap you hear is a brick landing on that exact frame.</p></div>
+    </div>
+    <div class="tech"><span>Remotion</span><span>React Three Fiber</span><span>Three.js</span><span>GSAP</span><span>Custom GLSL</span><span>Procedural geometry</span><span>Python audio synthesis</span></div>
+  </section>
+
+  <section id="looks">
+    <h2>Look development</h2>
+    <p class="sub">Four directions were rendered before the film was built. Three of them ended up in it.</p>
+    <div class="looks">
+      <figure class="look"><a href="docs/look-development/look-02-staqo-brand-world.png"><img src="docs/web/look-02-staqo-brand-world.jpg" width="1280" height="720" alt="Style frame: the brick city in a bright yellow STAQO studio" loading="lazy"></a><div><h3>STAQO brand world</h3><em>In the film</em></div><p>The yellow studio. It became the main set and the ending.</p></figure>
+      <figure class="look"><a href="docs/look-development/look-01-cinematic-macro.png"><img src="docs/web/look-01-cinematic-macro.jpg" width="1280" height="720" alt="Style frame: close macro view down a brick street with shallow focus" loading="lazy"></a><div><h3>Cinematic macro</h3><em>In the film</em></div><p>Low camera, shallow focus. Used for the dive down the street.</p></figure>
+      <figure class="look"><a href="docs/look-development/look-04-golden-hour.png"><img src="docs/web/look-04-golden-hour.jpg" width="1280" height="720" alt="Style frame: the brick city lit by a low golden sun" loading="lazy"></a><div><h3>Golden hour</h3><em>In the film</em></div><p>Low sun and long shadows. Used for the sunset reveal.</p></figure>
+      <figure class="look"><a href="docs/look-development/look-03-soft-pastel.png"><img src="docs/web/look-03-soft-pastel.jpg" width="1280" height="720" alt="Style frame: the brick city in soft pastel colours on a white set" loading="lazy"></a><div><h3>Soft pastel</h3><em class="alt">Explored</em></div><p>Not in the film. Kept in the code as a second colour palette.</p></figure>
+    </div>
+  </section>
+
+  <section id="formats">
+    <h2>Two formats</h2>
+    <p class="sub">Both are rendered from the same scene with their own framing, not cropped from each other. 1080p, 60 frames per second.</p>
+    <div class="formats">
+      <div class="fmt"><div class="pic"><img src="renders/web/poster-16x9.jpg" width="1280" height="720" alt="Poster frame of the 16:9 film" loading="lazy"></div><h3>16:9 widescreen</h3><p>1920 × 1080 · for YouTube, websites and screens</p><a class="btn" href="https://github.com/NUMINAE/build-the-impossible/raw/main/renders/build-the-impossible.mp4">Download the 16:9 master</a></div>
+      <div class="fmt"><div class="pic"><img src="renders/web/poster-9x16.jpg" width="720" height="1280" alt="Poster frame of the 9:16 vertical film" loading="lazy"></div><h3>9:16 vertical</h3><p>1080 × 1920 · for Reels, Shorts and Stories</p><a class="btn" href="https://github.com/NUMINAE/build-the-impossible/raw/main/renders/build-the-impossible-9x16.mp4">Download the 9:16 master</a></div>
+    </div>
+    <div class="code"><a class="btn ghost" href="https://github.com/NUMINAE/build-the-impossible">Read the code on GitHub</a></div>
+  </section>
+
+  <div class="cta">
+    <div>
+      <h2>Want a film like this for your product?</h2>
+      <p>Tell me what you sell and where the video will run. I reply on Telegram.</p>
+    </div>
+    <div class="act">
+      <a class="go" href="https://t.me/NuminaeStudio">Message me on Telegram · @NuminaeStudio</a>
+      <a class="more" href="https://numinae.github.io/">See more work at numinae.github.io</a>
+    </div>
   </div>
 
   <footer>
-    Concept film by <a href="https://github.com/NUMINAE">Numinae Studio</a>. STAQO is a fictional brand.<br>
-    Want something like this? <a href="https://t.me/numinaestudio">@numinaestudio</a> on Telegram.
+    Concept film by <a href="https://numinae.github.io/">Numinae Studio</a>. STAQO is a made-up brand created for this piece.<br>
+    It is not connected to any real toy company.
   </footer>
 </main>
 <script>
@@ -89,7 +240,7 @@
     b.addEventListener('click', () => {
       const f = b.dataset.f;
       document.querySelectorAll('.switch button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-      player.className = 'player ' + (f === '9x16' ? 'tall' : 'wide');
+      player.className = 'player' + (f === '9x16' ? ' tall' : '');
       film.poster = 'renders/web/poster-' + f + '.jpg';
       film.src = 'renders/web/staqo-' + f + '.mp4';
       film.play().catch(() => {});
