@@ -45,7 +45,7 @@ Walls are laid in staggered bond with interlocking corners. Roofs get water tank
 - `timing.ts`: one clock shared by picture and sound.
 - `timing.ts` also holds the **bullet-time remap**: film time drives camera, light and sound, and scene time drives the bricks. Scene time drops to 20 % right after the split, then catches up exactly at 4.0 s.
 - `schedule.ts`: gives every part a landing time. Structures build in their own order, starting in waves from the centre; the blocks along the camera's street build first. Every structure gets one **stream**: its bricks share a path that starts in one of the eight directions the first brick's pieces flew, staggered by build order so they arrive as a ribbon. They come in high, drop onto their seat and settle with a tiny bounce.
-- `pose.ts`: evaluates that path per frame, plus traffic (with rolling wheels), the train circling on its elevated loop, crane slewing and interior cores that grow with their building.
+- `pose.ts`: evaluates that path per frame, plus traffic (with rolling wheels), the train circling on its raised loop, crane slewing and interior cores that grow with their building.
 - `camera.ts`: the camera is a paused **GSAP** timeline seeked to each frame, so renders are deterministic.
 - `lighting.ts`: drives the whole lighting rig: studio → sunset (sun disc in a world-space sky dome, low sun, long shadows) → STAQO-yellow ending. Windows switch on in eight waves rippling out from the tower, and the tower lights floor by floor.
 
