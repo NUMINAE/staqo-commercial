@@ -75,6 +75,7 @@ export type CityState = {
   manualDt: number;
   idleSpin: boolean;
   clock: number; // seconds the scene has been running (pauses off screen)
+  onDowngrade?: () => void;
 };
 
 const Scene: React.FC<{ st: CityState }> = ({ st }) => {
@@ -90,11 +91,29 @@ const Scene: React.FC<{ st: CityState }> = ({ st }) => {
   const film = useMemo(() => makeFilmMaterials(), []);
   const lights = useMemo(() => ({ studio: lightAt(LIGHT_T.studio), sunset: lightAt(LIGHT_T.sunset), yellow: lightAt(LIGHT_T.yellow) }), []);
   const anim = useRef({ from: lights[st.light], to: lights[st.light], k: 1, name: st.light, live: 0, L: lights[st.light], ready: false, clock: 0 });
+  // speed guard: if the full look draws under 24 fps for 3 s, switch to the lighter look
+  const perf = useRef({ t: 0, n: 0, warm: 0 });
   const camLocal = useMemo(() => new THREE.Vector3(), []);
 
   useFrame((_, rawDt) => {
     const a = anim.current;
     const dt = st.manual ? st.manualDt : Math.min(rawDt, 0.05);
+    if (!st.manual && st.quality === "high" && !document.hidden) {
+      const pf = perf.current;
+      pf.warm += rawDt;
+      if (pf.warm > 1.5) {
+        pf.t += Math.min(rawDt, 1); // a long gap (tab switch) counts as one slow second, not more
+        pf.n += 1;
+        if (pf.t >= 3) {
+          if (pf.n / pf.t < 24) {
+            st.quality = "low";
+            st.onDowngrade?.();
+          }
+          pf.t = 0;
+          pf.n = 0;
+        }
+      }
+    }
     if (st.manual) st.manualDt = 0;
     a.clock += dt;
     st.clock = a.clock;
@@ -236,6 +255,7 @@ export const mount = (el: HTMLElement, opts: MountOptions = {}): CityHandle => {
     idleSpin: opts.idleSpin ?? true,
     clock: 0,
   };
+  st.onDowngrade = () => render();
   const clockNow = () => st.clock;
   let root: Root | null = createRoot(el);
   let advance: ((t: number) => void) | null = null;
