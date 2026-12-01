@@ -2,9 +2,9 @@
 
 A 13.5-second 3D commercial made entirely in code, in 16:9 and 9:16. A single red brick seats on a turntable and separates into its eight pieces in bullet time. Streams of about 3,600 procedurally modelled bricks pour back in along the paths those pieces opened, and snap together into a miniature city with an raised train. The sun sets behind the skyline, windows switch on in a wave, and the sky turns STAQO yellow as the brand card locks in: **"EVERYTHING STARTS WITH ONE BRICK."**
 
-[![BUILD THE IMPOSSIBLE — watch the film](docs/frames/sunset-reveal.jpg)](https://numinae.github.io/build-the-impossible/)
+[![BUILD THE IMPOSSIBLE — watch the film](docs/frames/sunset-reveal.jpg)](https://numinae.github.io/staqo-commercial/)
 
-▶ **[Watch the film](https://numinae.github.io/build-the-impossible/)** (16:9 and 9:16) · Masters: [1080p60](renders/build-the-impossible.mp4) · [vertical](renders/build-the-impossible-9x16.mp4)
+▶ **[Watch the film](https://numinae.github.io/staqo-commercial/)** (16:9 and 9:16) · Masters: [1080p60](https://github.com/NUMINAE/staqo-commercial/releases/download/v1.0/build-the-impossible.mp4) · [vertical](https://github.com/NUMINAE/staqo-commercial/releases/download/v1.0/build-the-impossible-9x16.mp4) · [all files](https://github.com/NUMINAE/staqo-commercial/releases/tag/v1.0)
 
 | | | |
 |---|---|---|
