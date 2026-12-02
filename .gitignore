@@ -3,3 +3,7 @@ build
 out
 .DS_Store
 *.tmp.mp4
+
+# full-quality renders live in the GitHub release, not in the repo
+renders/build-the-impossible*.mp4
+renders/staqo-bumper-6s-*.mp4
