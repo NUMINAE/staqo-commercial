@@ -58,21 +58,28 @@ const smoothstep = (a: number, b: number, x: number) => {
   const k = Math.min(1, Math.max(0, (x - a) / (b - a)));
   return k * k * (3 - 2 * k);
 };
-/** aspect < 1 (vertical cut): widen the vertical field so the action still fits across */
+/**
+ * Taller frames than 16:9 (9:16, 4:5, 1:1): step back for the opening brick,
+ * widen the vertical field so the action still fits across, and in the end
+ * frame sit the city lower under the logo. `a` runs from 0 at 16:9 to 1 at
+ * 9:16, so the two original films come out exactly as before.
+ */
+export const tallness = (aspect: number) => Math.min(1, Math.max(0, (16 / 9 - aspect) / (16 / 9 - 9 / 16)));
 export const cameraAt = (t: number, aspect = 16 / 9) => {
   tl.seek(t, false);
   const s = { ...state };
-  if (aspect < 1) {
-    // vertical cut: step back for the opening brick, and in the end frame
-    // move closer with the city sitting in the lower half under the logo
-    const back = 1 + 0.35 * (1 - smoothstep(1.9, 2.6, t)) - 0.1 * smoothstep(10.0, 11.6, t);
+  const a = tallness(aspect);
+  if (a > 0) {
+    const back = 1 + a * (0.35 * (1 - smoothstep(1.9, 2.6, t)) - 0.1 * smoothstep(10.0, 11.6, t));
     s.px = s.tx + (s.px - s.tx) * back;
     s.py = s.ty + (s.py - s.ty) * back;
     s.pz = s.tz + (s.pz - s.tz) * back;
-    const lift = 21 * smoothstep(10.0, 11.6, t);
+    const lift = (21 * a - 42 * a * (1 - a)) * smoothstep(10.0, 11.6, t);
     s.ty += lift;
     s.py += lift * 0.35;
-    const widen = 1.75;
+    // square and 4:5 only (zero at 16:9 and at 9:16): come closer in the end frame
+    const closer = 1 - 0.95 * a * (1 - a) * smoothstep(10.0, 11.6, t);
+    const widen = (1 + 0.75 * a) * closer;
     s.fov = (2 * Math.atan(Math.tan((s.fov * Math.PI) / 360) * widen) * 180) / Math.PI;
   }
   const focus = v.set(s.px - s.tx, s.py - s.ty, s.pz - s.tz).length();

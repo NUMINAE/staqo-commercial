@@ -127,6 +127,34 @@
   .look em.alt { background: rgba(20,33,61,.08); }
   .look p { font-size: 14.5px; line-height: 1.55; margin: 0 10px; opacity: .8; }
 
+  .posters { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+  .poster { background: #fff; border-radius: 22px; padding: 8px 8px 14px; box-shadow: var(--shadow); }
+  .poster a { display: block; border-radius: 15px; overflow: hidden; }
+  .poster img { aspect-ratio: 4/5; object-fit: cover; }
+  .poster figcaption { font-size: 13px; font-weight: 700; margin: 12px 6px 0; }
+  .stills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 16px; }
+  .stills a { display: block; border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); }
+  .stills img { aspect-ratio: 16/9; object-fit: cover; transition: transform .3s ease; }
+  .stills a:hover img, .poster a:hover img { transform: scale(1.03); }
+  .poster img { transition: transform .3s ease; }
+  .cuts { display: grid; grid-template-columns: 1.25fr 1fr 0.75fr; gap: 16px; align-items: stretch; }
+  .cut { background: #fff; border-radius: 24px; padding: 10px 10px 20px; box-shadow: var(--shadow); display: flex; flex-direction: column; min-width: 0; }
+  .cut video, .cut .still { display: block; width: 100%; border-radius: 16px; background: var(--navy); }
+  .cut video { aspect-ratio: 16/9; }
+  .cut .still { aspect-ratio: 16/9; object-fit: cover; }
+  .cut .tall { aspect-ratio: 4/5; object-fit: cover; }
+  .cut h3 { font-size: 16px; font-weight: 700; margin: 16px 10px 4px; }
+  .cut p { font-size: 14px; margin: 0 10px 14px; opacity: .78; line-height: 1.5; }
+  .chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: auto 10px 0; }
+  .chips span { font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; opacity: .55; margin-right: 2px; }
+  .chips a { font-size: 13px; font-weight: 700; text-decoration: none; padding: 9px 14px; border-radius: 999px; background: rgba(20,33,61,.08); }
+  .chips a:hover { background: var(--navy); color: #fff; }
+  .cutswitch { display: flex; gap: 6px; margin: 12px 10px 0; }
+  .cutswitch button { font: 700 12px Manrope, sans-serif; color: var(--navy); background: rgba(20,33,61,.08); border: 0; border-radius: 999px; padding: 7px 12px; cursor: pointer; }
+  .cutswitch button[aria-pressed="true"] { background: var(--navy); color: #fff; }
+  .cut .vwrap { border-radius: 16px; overflow: hidden; background: var(--navy); display: grid; place-items: center; }
+  .cut .vwrap.tallv video { aspect-ratio: 9/16; width: auto; height: 380px; }
+
   .formats { display: grid; grid-template-columns: 1.6fr 1fr; gap: 16px; align-items: stretch; }
   .fmt { background: #fff; border-radius: 24px; padding: 10px 10px 20px; box-shadow: var(--shadow); display: flex; flex-direction: column; }
   .fmt .pic { border-radius: 16px; overflow: hidden; flex: 1; min-height: 0; background: var(--navy); display: grid; place-items: center; }
@@ -153,6 +181,10 @@
     .built { grid-template-columns: repeat(2, 1fr); }
     .figs { grid-template-columns: repeat(2, 1fr); }
     .citywrap { grid-template-columns: 1fr; }
+    .posters { grid-template-columns: repeat(3, 1fr); }
+    .stills { grid-template-columns: repeat(2, 1fr); }
+    .cuts { grid-template-columns: 1fr 1fr; }
+    .cut:first-child { grid-column: span 2; }
     .stage { min-height: 0; aspect-ratio: 4/3; }
     .opts { flex-direction: row; flex-wrap: wrap; }
     .panel { gap: 22px; }
@@ -164,7 +196,12 @@
     .hub { margin-left: auto; }
     .hero { margin-top: 32px; }
     section, .cta { margin-top: 72px; }
-    .steps, .looks, .formats { grid-template-columns: 1fr; }
+    .steps, .looks, .formats, .cuts { grid-template-columns: 1fr; }
+    .posters { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .poster { padding: 6px 6px 12px; border-radius: 18px; }
+    .poster:last-child { grid-column: span 2; }
+    .stills { gap: 10px; }
+    .cut:first-child { grid-column: auto; }
     .step, .step:nth-child(n+4) { grid-column: auto; }
     .player, .stage { border-radius: 26px; padding: 10px; }
     .stage { aspect-ratio: 1/1; }
@@ -181,7 +218,7 @@
     .built { grid-template-columns: 1fr; }
     .fig { padding: 20px; }
   }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .player, .view img, .view .mount { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .stills img, .poster img { transition: none; } .player, .view img, .view .mount { transition: none; } }
 </style>
 </head>
 <body>
@@ -289,6 +326,29 @@
     </div>
   </section>
 
+  <section id="stills">
+    <h2>Posters and stills <small>2160 × 2700 and 4K</small></h2>
+    <p class="sub">Key art for feeds, cut from the same scene. Four posters, a concept box for "Set 001 Downtown" (not a real product), and eight clean frames.</p>
+    <div class="chips" style="margin:0 0 22px"><span>Download</span><a href="https://github.com/NUMINAE/staqo-commercial/releases/download/v1.0/staqo-stills-pack.zip" download>All 21 at full size · PNG · 191 MB</a></div>
+    <div class="posters">
+      <figure class="poster"><a href="docs/web/stills/staqo-poster-01-sunset-city.jpg"><img src="docs/web/stills/staqo-poster-01-sunset-city.jpg" width="1080" height="1350" alt="The finished brick city on its turntable at sunset, under the STAQO logo" loading="lazy"></a><figcaption>Sunset city</figcaption></figure>
+      <figure class="poster"><a href="docs/web/stills/staqo-poster-02-first-brick.jpg"><img src="docs/web/stills/staqo-poster-02-first-brick.jpg" width="1080" height="1350" alt="One red brick on the turntable, under the STAQO logo" loading="lazy"></a><figcaption>The first brick</figcaption></figure>
+      <figure class="poster"><a href="docs/web/stills/staqo-poster-03-grid-from-above.jpg"><img src="docs/web/stills/staqo-poster-03-grid-from-above.jpg" width="1080" height="1350" alt="The street grid snapping together, seen from above, under the STAQO logo" loading="lazy"></a><figcaption>Grid from above</figcaption></figure>
+      <figure class="poster"><a href="docs/web/stills/staqo-poster-04-end-card.jpg"><img src="docs/web/stills/staqo-poster-04-end-card.jpg" width="1080" height="1350" alt="The STAQO end card: logo, tagline and the city" loading="lazy"></a><figcaption>End card</figcaption></figure>
+      <figure class="poster"><a href="docs/web/stills/staqo-boxart-set-001-downtown.jpg"><img src="docs/web/stills/staqo-boxart-set-001-downtown.jpg" width="1080" height="1350" alt="Concept box art for STAQO Set 001 Downtown, a made-up product" loading="lazy"></a><figcaption>Set 001 · Downtown</figcaption></figure>
+    </div>
+    <div class="stills">
+      <a href="docs/web/stills/staqo-still-01-first-brick.jpg"><img src="docs/web/stills/staqo-still-01-first-brick.jpg" width="1600" height="900" alt="The first brick on the turntable" loading="lazy"></a>
+      <a href="docs/web/stills/staqo-still-02-bullet-time.jpg"><img src="docs/web/stills/staqo-still-02-bullet-time.jpg" width="1600" height="900" alt="The brick splitting in slow motion" loading="lazy"></a>
+      <a href="docs/web/stills/staqo-still-03-baseplates-land.jpg"><img src="docs/web/stills/staqo-still-03-baseplates-land.jpg" width="1600" height="900" alt="Baseplates landing, seen from above" loading="lazy"></a>
+      <a href="docs/web/stills/staqo-still-04-grid-from-above.jpg"><img src="docs/web/stills/staqo-still-04-grid-from-above.jpg" width="1600" height="900" alt="The street grid snapping together from above" loading="lazy"></a>
+      <a href="docs/web/stills/staqo-still-05-street-level.jpg"><img src="docs/web/stills/staqo-still-05-street-level.jpg" width="1600" height="900" alt="Street level, walls rising on both sides" loading="lazy"></a>
+      <a href="docs/web/stills/staqo-still-06-tower-rising.jpg"><img src="docs/web/stills/staqo-still-06-tower-rising.jpg" width="1600" height="900" alt="The tower rising among the rooftops" loading="lazy"></a>
+      <a href="docs/web/stills/staqo-still-07-city-complete.jpg"><img src="docs/web/stills/staqo-still-07-city-complete.jpg" width="1600" height="900" alt="The finished city on its turntable" loading="lazy"></a>
+      <a href="docs/web/stills/staqo-still-08-sunset-city.jpg"><img src="docs/web/stills/staqo-still-08-sunset-city.jpg" width="1600" height="900" alt="The city at sunset with its windows lit" loading="lazy"></a>
+    </div>
+  </section>
+
   <section id="formats">
     <h2>Two formats</h2>
     <p class="sub">Both are rendered from the same scene with their own framing, not cropped from each other. 1080p, 60 frames per second.</p>
@@ -297,6 +357,32 @@
       <div class="fmt"><div class="pic"><img src="renders/web/poster-9x16.jpg" width="720" height="1280" alt="Poster frame of the 9:16 vertical film" loading="lazy"></div><h3>9:16 vertical</h3><p>1080 × 1920 · for Reels, Shorts and Stories</p><a class="btn" href="https://github.com/NUMINAE/staqo-commercial/releases/download/v1.0/build-the-impossible-9x16.mp4">Download the 9:16 master</a></div>
     </div>
     <div class="code"><a class="btn ghost" href="https://github.com/NUMINAE/staqo-commercial">Read the code on GitHub</a></div>
+  </section>
+
+  <section id="cuts">
+    <h2>Cuts for every feed <small>made from the same scene</small></h2>
+    <p class="sub">A 6-second bumper, a logo sting that loops, and the full film framed again for square and 4:5 posts. Each one is rendered from the 3D scene in its own shape, not cropped.</p>
+    <div class="cuts">
+      <div class="cut">
+        <div class="vwrap" id="bumperWrap"><video id="bumper" controls playsinline preload="none" poster="renders/web/poster-bumper-16x9.jpg" src="renders/web/staqo-bumper-16x9.mp4"></video></div>
+        <div class="cutswitch" role="group" aria-label="Bumper format"><button type="button" data-f="16x9" aria-pressed="true">16:9</button><button type="button" data-f="9x16" aria-pressed="false">9:16</button></div>
+        <h3>6-second bumper</h3>
+        <p>The whole idea in four cuts: the first brick, the grid from above, the tower, the logo. With its own cut of the score.</p>
+        <div class="chips"><span>Download</span><a href="https://github.com/NUMINAE/staqo-commercial/releases/download/v1.0/staqo-bumper-6s-16x9.mp4" download>16:9</a><a href="https://github.com/NUMINAE/staqo-commercial/releases/download/v1.0/staqo-bumper-6s-9x16.mp4" download>9:16</a><a href="https://github.com/NUMINAE/staqo-commercial/releases/download/v1.0/staqo-bumper-6s-1x1.mp4" download>1:1</a><a href="https://github.com/NUMINAE/staqo-commercial/releases/download/v1.0/staqo-bumper-6s-4x5.mp4" download>4:5</a></div>
+      </div>
+      <div class="cut">
+        <video id="sting" muted loop playsinline preload="metadata" poster="renders/web/poster-sting-16x9.jpg" src="renders/web/staqo-sting-16x9-loop.mp4" aria-label="STAQO logo sting, looping"></video>
+        <h3>Logo sting · 3.5 s</h3>
+        <p>The three bars drop and snap like bricks. First and last frames match, so it loops cleanly.</p>
+        <div class="chips"><span>Download</span><a href="https://github.com/NUMINAE/staqo-commercial/releases/download/v1.0/staqo-logo-sting-16x9.mp4" download>16:9</a><a href="https://github.com/NUMINAE/staqo-commercial/releases/download/v1.0/staqo-logo-sting-9x16.mp4" download>9:16</a><a href="https://github.com/NUMINAE/staqo-commercial/releases/download/v1.0/staqo-logo-sting-1x1.mp4" download>1:1</a><a href="https://github.com/NUMINAE/staqo-commercial/releases/download/v1.0/staqo-logo-sting-4x5.mp4" download>4:5</a></div>
+      </div>
+      <div class="cut">
+        <img class="still tall" src="renders/web/poster-feed-4x5.jpg" width="720" height="900" alt="The full film framed for a 4:5 feed post: the city at sunset" loading="lazy">
+        <h3>Full film · square and 4:5</h3>
+        <p>All 13.5 seconds, framed again for feeds.</p>
+        <div class="chips"><span>Download</span><a href="https://github.com/NUMINAE/staqo-commercial/releases/download/v1.0/build-the-impossible-1x1.mp4" download>1:1</a><a href="https://github.com/NUMINAE/staqo-commercial/releases/download/v1.0/build-the-impossible-4x5.mp4" download>4:5</a></div>
+      </div>
+    </div>
   </section>
 
   <div class="cta">
@@ -403,6 +489,22 @@
       if (visible && desktop && !reduced) start(true).then(() => setTimeout(playOnce, 300));
     }, { threshold: 0.3 }).observe(stage);
     if (desktop && !reduced) new IntersectionObserver((en, o) => { if (en[0].isIntersecting) { o.disconnect(); start(true); } }, { rootMargin: '500px' }).observe(stage);
+  })();
+
+  /* ---- cuts: bumper format switch, sting plays only while visible ---- */
+  (() => {
+    const v = document.getElementById('bumper'), wrap = document.getElementById('bumperWrap');
+    document.querySelectorAll('.cutswitch button').forEach((b) => b.addEventListener('click', () => {
+      document.querySelectorAll('.cutswitch button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      const f = b.dataset.f;
+      wrap.classList.toggle('tallv', f === '9x16');
+      v.poster = 'renders/web/poster-bumper-' + f + '.jpg';
+      v.src = 'renders/web/staqo-bumper-' + f + '.mp4';
+      v.play().catch(() => {});
+    }));
+    const sting = document.getElementById('sting');
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { sting.controls = true; return; }
+    new IntersectionObserver((en) => { en[0].isIntersecting ? sting.play().catch(() => {}) : sting.pause(); }, { threshold: 0.4 }).observe(sting);
   })();
 </script>
 </body>

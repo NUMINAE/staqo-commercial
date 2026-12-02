@@ -24,10 +24,32 @@ const PLINTH = { radius: 34, height: 2.4 };
 /**
  * BUILD THE IMPOSSIBLE — the whole 13.5 s film is a pure function of the frame.
  */
-export const Film: React.FC = () => {
+export type FilmProps = {
+  /** play only these [from, to] stretches of film time, back to back (the bumper) */
+  edit?: [number, number][];
+  /** sound file in public/ */
+  audio?: string;
+  /** when the "concept film" credit starts to fade in */
+  creditAt?: number;
+};
+
+/** output frame -> film time, following the edit list */
+const filmTimeAt = (frame: number, edit?: [number, number][]) => {
+  const sec = frame / FPS;
+  if (!edit) return sec;
+  let acc = 0;
+  for (const [a, b] of edit) {
+    if (sec < acc + (b - a) - 1e-9) return a + (sec - acc);
+    acc += b - a;
+  }
+  const [, last] = edit[edit.length - 1];
+  return last;
+};
+
+export const Film: React.FC<FilmProps> = ({ edit, audio = "audio/score.wav", creditAt }) => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
-  const t = frame / FPS; // film time: camera, light, sound, titles
+  const t = filmTimeAt(frame, edit); // film time: camera, light, sound, titles
   const tau = sceneTime(t); // scene time: the bricks (slowed at the split)
 
   const parts = useMemo(() => generateDenseCity({ palette: CLASSIC, litRatio: 0.42 }), []);
@@ -72,8 +94,8 @@ export const Film: React.FC = () => {
           }}
         />
       </ThreeCanvas>
-      <EndCard t={t} />
-      <Audio src={staticFile("audio/score.wav")} />
+      <EndCard t={t} creditAt={creditAt} />
+      <Audio src={staticFile(audio)} />
     </AbsoluteFill>
   );
 };
