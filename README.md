@@ -144,3 +144,7 @@ The style frames used to choose the direction live in `docs/look-development/`: 
 ## Credits
 
 Concept, direction and code: Numinae Studio. Built with [Remotion](https://www.remotion.dev) (check its license for company use), [three.js](https://threejs.org), [React Three Fiber](https://r3f.docs.pmnd.rs), [GSAP](https://gsap.com), [postprocessing](https://github.com/pmndrs/postprocessing) and [N8AO](https://github.com/N8python/n8ao). Fonts: Unbounded and Manrope (SIL Open Font License) via Fontsource.
+
+## Licence
+
+Code is MIT. Names, images, films and sound are all rights reserved. See [LICENSE.md](LICENSE.md).
